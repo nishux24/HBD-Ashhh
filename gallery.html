@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Memories | Ashu</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 16px;
+}
+.photo-card {
+  background: white;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px #a64e7618;
+  transform: rotate(-1deg);
+}
+.photo-card:nth-child(even) {
+  transform: rotate(1deg);
+}
+.photo-placeholder {
+  aspect-ratio: 4/5;
+  background: linear-gradient(145deg,#fce4ec,#f3e5f5);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+}
+.photo-card p {
+  text-align: center;
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  color: #a64e76;
+}
+@media(min-width:650px) {
+  .gallery-grid { grid-template-columns: repeat(3,1fr); }
+}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="gallery.html">Gallery</a>
+<a href="letters.html">Letters</a>
+<a href="memories.html">Memories</a>
+<a href="story.html">Our Story</a>
+<a href="things.html">Things I Love</a>
+<a href="surprise.html">Surprise</a>
+</nav>
+
+<header class="hero" style="min-height:45vh">
+<div class="heart">♡</div>
+<h1>Our Little Gallery</h1>
+<p class="subtitle">A thousand little moments worth keeping.</p>
+</header>
+
+<section class="container">
+<h2 class="section-title">Little Pieces of Happiness</h2>
+<p style="text-align:center">
+Every photograph has a memory behind it.
+</p>
+
+<div class="gallery-grid">
+
+<div class="photo-card">
+<div class="photo-placeholder">🌷</div>
+<p>Our first memory</p>
+</div>
+
+<div class="photo-card">
+<div class="photo-placeholder">♡</div>
+<p>A favourite moment</p>
+</div>
+
+<div class="photo-card">
+<div class="photo-placeholder">🌸</div>
+<p>One for the memories</p>
+</div>
+
+<div class="photo-card">
+<div class="photo-placeholder">✨</div>
+<p>A little happiness</p>
+</div>
+
+<div class="photo-card">
+<div class="photo-placeholder">💗</div>
+<p>Something special</p>
+</div>
+
+<div class="photo-card">
+<div class="photo-placeholder">🌹</div>
+<p>Forever a memory</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+Every picture tells a little story. ♡
+<br><br>
+<a href="index.html">← Back Home</a>
+</footer>
+
+</body>
+</html>
