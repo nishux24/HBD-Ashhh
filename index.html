@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ❤️</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background: linear-gradient(145deg,#fff0f5,#fce4ec,#f6eaff);
+  color: #854b68;
+  text-align: center;
+  overflow-x: hidden;
+}
+main {
+  padding: 75px 22px 50px;
+  max-width: 650px;
+  margin: auto;
+}
+.heart { font-size: 48px; animation: beat 1.3s infinite; }
+h1 { font-size: clamp(36px,9vw,55px); margin: 20px 0; }
+p { line-height: 1.8; font-size: 17px; }
+button {
+  background: #d783a5;
+  color: white;
+  border: 0;
+  padding: 15px 30px;
+  border-radius: 30px;
+  font-size: 16px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+.card {
+  background: #ffffffb8;
+  padding: 30px 22px;
+  border-radius: 22px;
+  margin-top: 35px;
+  box-shadow: 0 8px 30px #d99ab533;
+}
+.hidden { display: none; }
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+.petal {
+  position: fixed;
+  top: -20px;
+  pointer-events: none;
+  animation: fall 7s linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(400deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="heart">♡</div>
+  <p>A little something made just for you</p>
+  <h1>Happy Birthday!</h1>
+  <p>Today deserves something as special as you.</p>
+  <button onclick="openSurprise()">Open your surprise ♡</button>
+
+  <section class="card hidden" id="surprise">
+    <h2>To someone special ❤️</h2>
+    <p>
+      Some people make ordinary days feel extraordinary.
+      Today, I just want to celebrate you,
+      your happiness, and all the beautiful moments ahead.
+    </p>
+    <p>Here's to more memories, laughter and smiles. ♡</p>
+    <h2>With love ❤️</h2>
+  </section>
+</main>
+<script>
+function openSurprise() {
+  document.getElementById("surprise").classList.remove("hidden");
+  document.querySelector("button").textContent = "A little surprise for you ♡";
+}
+function petal() {
+  const p = document.createElement("div");
+  p.className = "petal";
+  p.textContent = ["🌸","♡","🌷"][Math.floor(Math.random()*3)];
+  p.style.left = Math.random()*100 + "vw";
+  p.style.fontSize = (15+Math.random()*15)+"px";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),7000);
+}
+setInterval(petal,800);
+</script>
+</body>
+</html>
