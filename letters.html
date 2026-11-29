@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letters to Ashu ♡</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.letter-card {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 5px 25px #a64e7615;
+  cursor: pointer;
+  border: 1px solid #fce4ec;
+}
+.envelope {
+  font-size: 55px;
+  margin: 10px;
+}
+.letter-content {
+  display: none;
+  text-align: left;
+  line-height: 1.9;
+  padding: 20px;
+  margin-top: 18px;
+  background: #fff8fa;
+  border-radius: 12px;
+  white-space: pre-line;
+}
+.letter-card.open .letter-content {
+  display: block;
+}
+.letter-card h3 {
+  color: #a64e76;
+}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="gallery.html">Gallery</a>
+<a href="letters.html">Letters</a>
+<a href="memories.html">Memories</a>
+<a href="story.html">Our Story</a>
+<a href="things.html">Things I Love</a>
+<a href="surprise.html">Surprise</a>
+</nav>
+
+<header class="hero" style="min-height:40vh">
+<div class="heart">💌</div>
+<h1>Letters to Ashu</h1>
+<p class="subtitle">Some things deserve more than a simple message.</p>
+</header>
+
+<section class="container">
+<h2 class="section-title">A Few Words for You</h2>
+<p style="text-align:center">
+Tap each envelope to open your letter.
+</p>
+
+<div class="grid">
+
+<div class="letter-card" onclick="toggleLetter(this)">
+<div class="envelope">💌</div>
+<h3>Letter No. 1</h3>
+<p>A little something from my heart</p>
+<div class="letter-content">
+Dear Ashu,
+
+There are so many things I want to tell you, and sometimes I don't know where to begin.
+
+So I made this little place where I can put all those thoughts into words.
+
+You deserve to feel special, appreciated and celebrated.
+
+Happy Birthday, Ashu. ❤️
+
+With love.
+</div>
+</div>
+
+<div class="letter-card" onclick="toggleLetter(this)">
+<div class="envelope">💌</div>
+<h3>Letter No. 2</h3>
+<p>Things I sometimes forget to say</p>
+<div class="letter-content">
+Dear Ashu,
+
+This space is for all those little things I might not always say out loud.
+
+[Write your personal message here.]
+
+Love,
+Yours ❤️
+</div>
+</div>
+
+<div class="letter-card" onclick="toggleLetter(this)">
+<div class="envelope">💌</div>
+<h3>Letter No. 3</h3>
+<p>A letter for your special day</p>
+<div class="letter-content">
+Dear Ashu,
+
+On your birthday, I hope you get everything that makes you happy.
+
+I hope this new year of your life brings beautiful experiences, new adventures and countless reasons to smile.
+
+[Add your own birthday wishes here.]
+
+Happy Birthday! ❤️
+</div>
+</div>
+
+<div class="letter-card" onclick="toggleLetter(this)">
+<div class="envelope">💗</div>
+<h3>Letter No. 4</h3>
+<p>Something just for you</p>
+<div class="letter-content">
+Dear Ashu,
+
+[This letter is waiting for your own words.]
+
+Take your time writing something meaningful here.
+
+❤️
+</div>
+</div>
+
+</div>
+</section>
+
+<footer>
+Every letter has a little piece of my heart. ♡
+<br><br>
+<a href="index.html">← Back Home</a>
+</footer>
+
+<script>
+function toggleLetter(card) {
+  card.classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
