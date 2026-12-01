@@ -5,7 +5,76 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy Birthday Ashuuuu💗💗! ♡</title>
+/* FLOATING FLOWERS */
 
+.flower {
+  position: absolute;
+  z-index: 1;
+  font-size: 30px;
+  pointer-events: none;
+  animation: flowerFloat 6s ease-in-out infinite;
+}
+
+.f1 { top: 8%; left: 5%; animation-delay: 0s; }
+.f2 { top: 22%; right: 5%; animation-delay: 1s; }
+.f3 { bottom: 12%; left: 5%; animation-delay: 2s; }
+.f4 { bottom: 20%; right: 6%; animation-delay: 3s; }
+.f5 { top: 48%; left: 2%; animation-delay: 1.5s; }
+.f6 { top: 55%; right: 2%; animation-delay: 2.5s; }
+
+@keyframes flowerFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-12deg);
+  }
+  50% {
+    transform: translateY(-22px) rotate(12deg);
+  }
+}
+
+/* TURQUOISE BIRTHDAY THEME */
+
+.intro {
+  background: linear-gradient(
+    145deg,
+    #c9f2eb,
+    #e3f5f0,
+    #e7e4fa
+  );
+}
+
+.home {
+  background: linear-gradient(
+    150deg,
+    #e4f8f4,
+    #f4f7ed,
+    #e8edfa
+  );
+}
+
+.card h1 {
+  color: #258c86;
+}
+
+.card h1 span {
+  color: #56aaa0;
+}
+
+.top-note {
+  color: #438e89;
+}
+
+.enter-btn {
+  background: #399c96;
+}
+
+.enter-btn:hover {
+  background: #287e7a;
+}
+
+.gift-btn {
+  background: #d1eee8;
+  color: #327d77;
+}
 <style>
 * {
   margin: 0;
@@ -356,9 +425,9 @@ button {
   <div class="sparkle s4">✧</div>
 
   <div class="card">
-
-    <div class="top-note">TODAY IS ALL ABOUT YOU</div>
-
+    
+<div class="top-note">✿ &nbsp; TODAY IS ALL ABOUT YOU &nbsp; ✿</div>
+    
     <h1>Happy Birthday <span>Ashuuuu💗💗!</span></h1>
 
     <p class="subtitle">
