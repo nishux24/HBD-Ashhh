@@ -1,81 +1,15 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday Ashuuuu💗💗! ♡</title>
-/* FLOATING FLOWERS */
+<title>For Ashu 🌷</title>
 
-.flower {
-  position: absolute;
-  z-index: 1;
-  font-size: 30px;
-  pointer-events: none;
-  animation: flowerFloat 6s ease-in-out infinite;
-}
-
-.f1 { top: 8%; left: 5%; animation-delay: 0s; }
-.f2 { top: 22%; right: 5%; animation-delay: 1s; }
-.f3 { bottom: 12%; left: 5%; animation-delay: 2s; }
-.f4 { bottom: 20%; right: 6%; animation-delay: 3s; }
-.f5 { top: 48%; left: 2%; animation-delay: 1.5s; }
-.f6 { top: 55%; right: 2%; animation-delay: 2.5s; }
-
-@keyframes flowerFloat {
-  0%, 100% {
-    transform: translateY(0) rotate(-12deg);
-  }
-  50% {
-    transform: translateY(-22px) rotate(12deg);
-  }
-}
-
-/* TURQUOISE BIRTHDAY THEME */
-
-.intro {
-  background: linear-gradient(
-    145deg,
-    #c9f2eb,
-    #e3f5f0,
-    #e7e4fa
-  );
-}
-
-.home {
-  background: linear-gradient(
-    150deg,
-    #e4f8f4,
-    #f4f7ed,
-    #e8edfa
-  );
-}
-
-.card h1 {
-  color: #258c86;
-}
-
-.card h1 span {
-  color: #56aaa0;
-}
-
-.top-note {
-  color: #438e89;
-}
-
-.enter-btn {
-  background: #399c96;
-}
-
-.enter-btn:hover {
-  background: #287e7a;
-}
-
-.gift-btn {
-  background: #d1eee8;
-  color: #327d77;
-}
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+
 * {
   margin: 0;
   padding: 0;
@@ -83,211 +17,253 @@
 }
 
 body {
-  font-family: Georgia, serif;
-  background: #fff4f2;
-  color: #59424d;
+  font-family: 'DM Sans', sans-serif;
+  color: #315e5c;
+  background: #e9f8f4;
   overflow-x: hidden;
 }
 
 button {
-  font-family: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
-/* BIRTHDAY INTRO */
+/* INTRO BACKGROUND */
 
 .intro {
-  min-height: 100vh;
+  min-height: 100svh;
   position: relative;
-  overflow: hidden;
-  background: linear-gradient(145deg, #ffe5e8, #f5e5ff, #fff0dc);
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 35px 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 10% 10%, #ffffff 0%, transparent 35%),
+    radial-gradient(ellipse at 90% 85%, #d8d9f5 0%, transparent 40%),
+    linear-gradient(140deg, #c6eee5, #e4f5ef 55%, #e9e8fa);
 }
+
+.intro::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(72,145,135,.22);
+  border-radius: 28px;
+  pointer-events: none;
+}
+
+/* FLOATING DECORATIONS */
+
+.decor {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  animation: drift 5s ease-in-out infinite;
+}
+
+.d1 { top: 7%; left: 7%; font-size: 37px; }
+.d2 { top: 15%; right: 8%; font-size: 33px; animation-delay: 1s; }
+.d3 { bottom: 9%; left: 8%; font-size: 35px; animation-delay: 2s; }
+.d4 { bottom: 13%; right: 7%; font-size: 40px; animation-delay: .7s; }
+.d5 { top: 47%; left: 3%; font-size: 23px; animation-delay: 1.5s; }
+.d6 { top: 48%; right: 3%; font-size: 24px; animation-delay: 2.5s; }
+
+@keyframes drift {
+  0%,100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-15px) rotate(9deg); }
+}
+
+/* BALLOONS */
+
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  width: 35px;
+  height: 45px;
+  border-radius: 50%;
+  opacity: .6;
+  z-index: 1;
+  animation: rise 15s linear infinite;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  top: 44px;
+  left: 17px;
+  height: 40px;
+  border-left: 1px solid #8caeaa;
+}
+
+.b1 { left: 14%; background: #8ed1c7; }
+.b2 { left: 80%; background: #d8c0ec; animation-delay: 4s; }
+.b3 { left: 90%; background: #f2c9bb; animation-delay: 8s; }
+
+@keyframes rise {
+  from { transform: translateY(0) rotate(-8deg); }
+  to { transform: translateY(-120vh) rotate(12deg); }
+}
+
+/* BIRTHDAY CARD */
 
 .card {
-  width: 100%;
-  max-width: 440px;
-  text-align: center;
   position: relative;
   z-index: 2;
-  padding: 35px 22px;
-  border: 1px solid rgba(255,255,255,.9);
+  width: 100%;
+  max-width: 430px;
+  padding: 32px 23px 29px;
+  text-align: center;
   border-radius: 28px;
-  background: rgba(255,255,255,.62);
-  box-shadow: 0 15px 55px rgba(174,112,143,.15);
-  backdrop-filter: blur(8px);
-  animation: cardIn 1.2s ease both;
+  border: 1px solid rgba(255,255,255,.9);
+  background: rgba(255,255,255,.76);
+  box-shadow: 0 20px 60px rgba(63,125,116,.13);
+  backdrop-filter: blur(12px);
+  animation: cardEnter 1.1s ease both;
 }
 
-@keyframes cardIn {
-  from { opacity: 0; transform: translateY(35px) scale(.95); }
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(30px) scale(.96); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.top-note {
-  font-family: Arial, sans-serif;
+.eyebrow {
   font-size: 10px;
   letter-spacing: 4px;
-  color: #bd7897;
-  margin-bottom: 18px;
+  color: #579b91;
+  margin-bottom: 17px;
 }
 
 .card h1 {
-  font-size: clamp(36px, 10vw, 53px);
-  font-weight: normal;
-  color: #a85f83;
-  line-height: 1.12;
-  animation: textIn 1.4s ease both;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(37px, 10vw, 53px);
+  line-height: 1.15;
+  color: #397f78;
 }
 
-.card h1 span {
-  color: #d58ba1;
+.card h1 em {
   display: block;
-  font-style: italic;
-}
-
-@keyframes textIn {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  color: #a17da9;
+  font-weight: 400;
 }
 
 .subtitle {
-  font-family: Arial, sans-serif;
   font-size: 13px;
-  color: #8c7180;
-  margin: 17px 0 22px;
+  line-height: 1.8;
+  color: #78928c;
+  margin: 14px 0 22px;
 }
 
 /* PHOTO */
 
-.photo-frame {
+.photo-wrap {
+  position: relative;
   width: 205px;
-  height: 225px;
-  margin: 0 auto 24px;
+  height: 235px;
+  margin: 0 auto 23px;
+}
+
+.photo-frame {
+  position: absolute;
+  inset: 0;
   padding: 8px;
   background: white;
-  border-radius: 110px 110px 18px 18px;
-  box-shadow: 0 8px 25px rgba(167,104,135,.2);
+  border-radius: 110px 110px 20px 20px;
+  box-shadow: 0 10px 28px rgba(68,125,115,.19);
   transform: rotate(-2deg);
-  animation: photoFloat 4s ease-in-out infinite;
+  animation: photoMove 5s ease-in-out infinite;
 }
 
 .photo-frame img {
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: cover;
   object-position: center 25%;
-  border-radius: 105px 105px 13px 13px;
+  border-radius: 105px 105px 14px 14px;
 }
 
-@keyframes photoFloat {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-8px) rotate(2deg); }
+.photo-flower {
+  position: absolute;
+  z-index: 2;
+  font-size: 34px;
 }
 
-/* BUTTONS */
+.photo-flower.left {
+  bottom: 5px;
+  left: -21px;
+  transform: rotate(-18deg);
+}
 
-.gift-btn, .enter-btn {
-  border: none;
-  cursor: pointer;
+.photo-flower.right {
+  top: 5px;
+  right: -20px;
+  transform: rotate(15deg);
+}
+
+@keyframes photoMove {
+  0%,100% { transform: rotate(-2deg) translateY(0); }
+  50% { transform: rotate(2deg) translateY(-7px); }
+}
+
+/* GIFT */
+
+.gift-button {
+  border: 1px solid #b8ddd5;
+  color: #397f78;
+  background: #e4f5ef;
+  padding: 13px 23px;
   border-radius: 30px;
-  padding: 14px 25px;
   font-size: 13px;
   transition: .3s;
 }
 
-.gift-btn {
-  background: #f7d5df;
-  color: #90536e;
-  margin: 3px 0 12px;
-}
-
-.gift-btn:active, .enter-btn:active {
-  transform: scale(.95);
-}
-
-.gift-btn:hover {
-  background: #efbfd0;
+.gift-button:hover {
+  background: #d0ece5;
+  transform: translateY(-2px);
 }
 
 .gift-message {
   display: none;
-  font-size: 15px;
-  line-height: 1.8;
-  color: #98647a;
-  margin: 12px auto 18px;
-  animation: textIn .7s ease;
+  margin: 17px 0 5px;
+  padding: 15px;
+  background: #f0f8f4;
+  border-radius: 15px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #648a81;
+  animation: appear .7s ease;
 }
 
 .gift-message.show {
   display: block;
 }
 
-.enter-btn {
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.enter-button {
   display: block;
-  margin: 10px auto 0;
-  background: #b66f91;
+  margin: 15px auto 0;
+  border: none;
+  background: #438f86;
   color: white;
-  letter-spacing: 1px;
+  border-radius: 30px;
   padding: 14px 35px;
-  box-shadow: 0 6px 18px rgba(182,111,145,.22);
+  font-size: 12px;
+  letter-spacing: 2px;
+  box-shadow: 0 7px 20px rgba(67,143,134,.2);
+  transition: .3s;
 }
 
-.enter-btn:hover {
-  background: #985575;
+.enter-button:hover {
+  background: #33786f;
   transform: translateY(-3px);
-}
-
-/* DECORATIONS */
-
-.balloon {
-  position: absolute;
-  bottom: -130px;
-  width: 45px;
-  height: 58px;
-  border-radius: 50%;
-  opacity: .7;
-  animation: balloonUp linear infinite;
-  z-index: 1;
-}
-
-.balloon::after {
-  content: "";
-  position: absolute;
-  width: 1px;
-  height: 48px;
-  background: rgba(130,100,120,.5);
-  top: 58px;
-  left: 50%;
-}
-
-.b1 { left: 5%; background: #f4b7c8; animation-duration: 13s; }
-.b2 { left: 23%; background: #d8c0f3; animation-duration: 17s; animation-delay: 3s; }
-.b3 { right: 9%; background: #ffd4a5; animation-duration: 15s; animation-delay: 1s; }
-.b4 { right: 27%; background: #f5b5ce; animation-duration: 19s; animation-delay: 5s; }
-
-@keyframes balloonUp {
-  from { transform: translateY(0) rotate(-8deg); }
-  to { transform: translateY(-125vh) rotate(12deg); }
-}
-
-.sparkle {
-  position: absolute;
-  color: white;
-  font-size: 22px;
-  animation: twinkle 2s ease-in-out infinite alternate;
-}
-
-.s1 { top: 10%; left: 12%; }
-.s2 { top: 18%; right: 12%; animation-delay: .7s; }
-.s3 { bottom: 14%; left: 14%; animation-delay: 1s; }
-.s4 { bottom: 18%; right: 13%; animation-delay: .4s; }
-
-@keyframes twinkle {
-  from { opacity: .25; transform: scale(.7) rotate(0); }
-  to { opacity: 1; transform: scale(1.3) rotate(25deg); }
 }
 
 /* CONFETTI */
@@ -295,80 +271,87 @@ button {
 .confetti {
   position: absolute;
   top: -15px;
-  width: 8px;
-  height: 12px;
-  opacity: .7;
-  animation: confettiFall linear infinite;
+  width: 7px;
+  height: 11px;
   z-index: 3;
   pointer-events: none;
+  animation: confettiFall linear infinite;
 }
 
 @keyframes confettiFall {
-  to { transform: translateY(110vh) rotate(720deg); }
+  to { transform: translateY(110vh) rotate(650deg); }
 }
 
-/* HOMEPAGE */
+/* MAIN HOMEPAGE */
 
 .home {
   display: none;
   min-height: 100vh;
   padding: 25px 20px;
-  background: linear-gradient(150deg, #fff4f0, #f9eafa, #fff0e2);
-  animation: textIn 1s ease;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 0% 0%, #d1eee8, transparent 45%),
+    radial-gradient(ellipse at 100% 100%, #e6ddf3, transparent 45%),
+    #f5faf4;
+  animation: appear 1s ease;
 }
 
 .home.show {
   display: block;
 }
 
-.home-header {
+.home-decoration {
   text-align: center;
-  padding: 22px 0 35px;
+  font-size: 30px;
+  letter-spacing: 10px;
+  margin: 20px 0;
+  animation: drift 5s ease-in-out infinite;
+}
+
+.home-header {
+  max-width: 600px;
+  text-align: center;
+  margin: 55px auto 40px;
 }
 
 .home-header small {
-  font-family: Arial, sans-serif;
-  letter-spacing: 3px;
   font-size: 10px;
-  color: #b37a92;
+  letter-spacing: 4px;
+  color: #6ba49a;
 }
 
 .home-header h2 {
-  font-size: clamp(36px, 9vw, 55px);
-  font-weight: normal;
-  color: #a85f83;
-  margin: 18px 0 12px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(38px, 9vw, 57px);
+  font-weight: 400;
+  color: #438c82;
+  margin: 20px 0 13px;
 }
 
 .home-header p {
-  font-family: Arial, sans-serif;
+  color: #78928c;
   font-size: 13px;
-  color: #8c7180;
-  line-height: 1.8;
-}
-
-.home-heart {
-  font-size: 25px;
-  margin-top: 15px;
-  color: #c77f9d;
+  line-height: 1.9;
 }
 
 .navigation {
-  max-width: 650px;
-  margin: 20px auto;
+  max-width: 620px;
+  margin: 35px auto;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 13px;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 14px;
 }
 
 .navigation a {
   text-decoration: none;
-  background: rgba(255,255,255,.72);
-  border: 1px solid #f2d9e1;
-  border-radius: 17px;
-  padding: 24px 14px;
-  color: #765265;
-  box-shadow: 0 5px 15px rgba(167,104,135,.08);
+  text-align: center;
+  background: rgba(255,255,255,.8);
+  border: 1px solid #d7e9e2;
+  border-radius: 19px;
+  padding: 23px 10px;
+  color: #527c76;
+  box-shadow: 0 6px 18px rgba(75,125,113,.07);
   transition: .3s;
 }
 
@@ -379,26 +362,58 @@ button {
 
 .navigation span {
   display: block;
-  font-size: 24px;
+  font-size: 27px;
   margin-bottom: 12px;
 }
 
 .navigation strong {
-  font-weight: normal;
-  font-size: 15px;
+  font-weight: 500;
+  font-size: 14px;
 }
 
 .footer {
   text-align: center;
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  color: #ae8294;
   padding: 45px 0 20px;
+  color: #86a69d;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
 @media(max-width: 380px) {
-  .card { padding: 30px 16px; }
-  .photo-frame { width: 180px; height: 205px; }
+  .card { padding: 27px 17px; }
+  .photo-wrap { width: 180px; height: 210px; }
+  .navigation { gap: 10px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+  /* FLOATING ALIENS 👾 */
+
+.alien {
+  position: absolute;
+  top: -50px;
+  z-index: 2;
+  font-size: 25px;
+  pointer-events: none;
+  animation: alienFall linear infinite;
+}
+
+@keyframes alienFall {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 0;
+  }
+  15%, 85% {
+    opacity: .85;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
 }
 </style>
 </head>
@@ -406,49 +421,54 @@ button {
 <body>
 
 <section class="intro" id="intro">
-  
-<div class="flower f1">🌷</div>
-<div class="flower f2">🪷</div>
-<div class="flower f3">🌸</div>
-<div class="flower f4">🌺</div>
-<div class="flower f5">🌷</div>
-<div class="flower f6">🪷</div>
-  
+
+  <div class="decor d1">🌷</div>
+  <div class="decor d2">🪷</div>
+  <div class="decor d3">🌸</div>
+  <div class="decor d4">🌷</div>
+  <div class="decor d5">✧</div>
+  <div class="decor d6">✦</div>
+
   <div class="balloon b1"></div>
   <div class="balloon b2"></div>
   <div class="balloon b3"></div>
-  <div class="balloon b4"></div>
-
-  <div class="sparkle s1">✦</div>
-  <div class="sparkle s2">✧</div>
-  <div class="sparkle s3">✦</div>
-  <div class="sparkle s4">✧</div>
+  
+  <div class="alien-rain" id="alienRain"></div>
 
   <div class="card">
-    
-<div class="top-note">✿ &nbsp; TODAY IS ALL ABOUT YOU &nbsp; ✿</div>
-    
-    <h1>Happy Birthday <span>Ashuuuu💗💗!</span></h1>
+
+    <div class="eyebrow">A LITTLE DAY CALLED YOURS ✿</div>
+
+    <h1>Happy Birthday <em>Ashuuuu💗💗!</em></h1>
 
     <p class="subtitle">
-      A little celebration, made just for you ♡
+      A little world, a little celebration,<br>
+      and a whole lot of things for you.
     </p>
 
-    <div class="photo-frame">
-      <img src="IMG-20250329-WA0009(2).jpg" alt="Ashu">
+    <div class="photo-wrap">
+      <div class="photo-frame">
+        <img
+          src="IMG-20241110-WA0017(2).jpg"
+          alt="Ashu"
+        >
+      </div>
+      <div class="photo-flower left">🌷</div>
+      <div class="photo-flower right">🪷</div>
     </div>
 
-    <button class="gift-btn" onclick="openGift()">
-      🎁 A little gift for you
+    <button class="gift-button" onclick="openGift()">
+      🎁 Open your little gift
     </button>
 
     <div class="gift-message" id="giftMessage">
-      Okay, first of all... HAPPY BIRTHDAY! 😂💕<br>
-      There's a whole little world waiting for you inside.
+      Surpriseee! 😂💕<br>
+      This whole little corner is yours.<br>
+      I hope you love exploring it!
     </div>
 
-    <button class="enter-btn" onclick="enterSite()">
-      LET'S GO! ♡
+    <button class="enter-button" onclick="enterSite()">
+      COME ON IN &nbsp; →
     </button>
 
   </div>
@@ -456,52 +476,56 @@ button {
 
 <main class="home" id="home">
 
+  <div class="home-decoration">🌷 ✧ 🪷 ✧ 🌷</div>
+
   <header class="home-header">
-    <small>MADE ESPECIALLY FOR YOU</small>
-    <h2>It's your day, Ashu! ♡</h2>
+    <small>MADE JUST FOR YOU</small>
+    <h2>Welcome, birthday girl!</h2>
     <p>
-      A few pictures, a lot of memories,<br>
-      and some things I wanted you to see.
+      There are pictures, little memories,<br>
+      things I wanted to say, and a few surprises.<br>
+      Explore everything. No rush. ♡
     </p>
-    <div class="home-heart">✿</div>
   </header>
 
   <nav class="navigation">
 
     <a href="gallery.html">
       <span>📸</span>
-      <strong>Pictures</strong>
+      <strong>Gnapakalu😋</strong>
     </a>
 
     <a href="letters.html">
       <span>💌</span>
-      <strong>A letter</strong>
+      <strong>😙😚</strong>
     </a>
 
     <a href="memories.html">
       <span>🌷</span>
-      <strong>Memories</strong>
+      <strong>🌚🌝</strong>
     </a>
 
     <a href="story.html">
-      <span>✨</span>
-      <strong>How it started</strong>
+      <span>🪷</span>
+      <strong>🙂‍↔️😌</strong>
     </a>
 
     <a href="things.html">
-      <span>🎀</span>
-      <strong>Things about you</strong>
+      <span>🦋</span>
+      <strong>Youu</strong>
     </a>
 
     <a href="surprise.html">
       <span>🎂</span>
-      <strong>One last thing</strong>
+      <strong>🫶</strong>
     </a>
 
   </nav>
 
+  <div class="home-decoration">✿ 🌸 ✿</div>
+
   <div class="footer">
-    MADE WITH LOTS OF THOUGHT ♡
+    A LITTLE WORLD MADE WITH LOVE ♡
   </div>
 
 </main>
@@ -517,8 +541,9 @@ function enterSite() {
   window.scrollTo(0, 0);
 }
 
-/* Generate falling confetti */
-const colors = ["#eaa5bd", "#c6a9e8", "#f7ca91", "#f4b7c8", "#ffffff"];
+/* Falling confetti */
+const intro = document.getElementById("intro");
+const colors = ["#72bdb0", "#c8b4e2", "#f3c7b8", "#f0d98c", "#ffffff"];
 
 for (let i = 0; i < 35; i++) {
   const piece = document.createElement("div");
@@ -527,7 +552,23 @@ for (let i = 0; i < 35; i++) {
   piece.style.background = colors[i % colors.length];
   piece.style.animationDuration = (5 + Math.random() * 8) + "s";
   piece.style.animationDelay = (Math.random() * 8) + "s";
-  document.getElementById("intro").appendChild(piece);
+  intro.appendChild(piece);
+}
+  /* Falling alien emojis 👾 */
+
+const alienRain = document.getElementById("alienRain");
+
+for (let i = 0; i < 12; i++) {
+  const alien = document.createElement("div");
+
+  alien.className = "alien";
+  alien.textContent = "👾";
+  alien.style.left = Math.random() * 100 + "%";
+  alien.style.animationDuration = (7 + Math.random() * 9) + "s";
+  alien.style.animationDelay = (Math.random() * 12) + "s";
+  alien.style.fontSize = (19 + Math.random() * 15) + "px";
+
+  alienRain.appendChild(alien);
 }
 </script>
 
