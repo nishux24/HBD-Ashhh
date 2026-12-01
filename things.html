@@ -4,104 +4,999 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Things about you | Ashu</title>
-<link rel="stylesheet" href="style.css">
+<title>Youu ✿</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-.things-container {
-  max-width: 850px;
-  margin: 35px auto;
-  padding: 20px;
+:root {
+  --ink: #173d3b;
+  --teal: #75c9bd;
+  --deep: #164b49;
+  --cream: #fff9eb;
+  --peach: #f5b99e;
+  --lilac: #c9b9e9;
+  --yellow: #f5d779;
 }
-.things-heading {
-  text-align: center;
-  margin: 45px 0;
+
+* {
+  box-sizing: border-box;
 }
-.things-heading h1 {
-  color: #a64e76;
-  font-size: 34px;
+
+html {
+  scroll-behavior: smooth;
 }
-.things-grid {
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  background:
+    radial-gradient(ellipse at 8% 10%, #d5eee3 0, transparent 35%),
+    radial-gradient(ellipse at 95% 25%, #e8dff5 0, transparent 32%),
+    radial-gradient(ellipse at 20% 85%, #f8dfcb 0, transparent 35%),
+    #f8f0df;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .24;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E");
+}
+
+.back {
+  position: fixed;
+  z-index: 20;
+  top: 17px;
+  left: 17px;
+  width: 43px;
+  height: 43px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  place-items: center;
+  border-radius: 50%;
+  color: var(--deep);
+  background: rgba(255, 250, 237, .88);
+  border: 1px solid rgba(23, 61, 59, .14);
+  text-decoration: none;
+  font-size: 22px;
+  box-shadow: 0 5px 18px #244c401c;
+  backdrop-filter: blur(8px);
+}
+
+.page {
+  width: min(1100px, 94%);
+  margin: auto;
+  padding: 65px 0 90px;
+}
+
+/* OPENING PAGE */
+
+.cover {
+  min-height: 560px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 55px 5%;
+  margin-bottom: 100px;
+  background: #fff9eb;
+  border: 1px solid #e6d8bc;
+  box-shadow: 8px 12px 0 #d5c6a8, 0 25px 55px #5a62501b;
+  clip-path: polygon(1% 2%, 98% 0, 100% 3%, 99% 97%, 96% 100%, 2% 98%, 0 95%);
+}
+
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed #c6b99c;
+  pointer-events: none;
+}
+
+.cover-text {
+  position: relative;
+  z-index: 2;
+  padding: 10px;
+}
+
+.cover-kicker {
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 700;
+  color: #4f9185;
+}
+
+.cover h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(65px, 12vw, 130px);
+  line-height: .82;
+  font-weight: 500;
+  letter-spacing: -7px;
+  margin: 22px 0;
+  color: var(--deep);
+}
+
+.cover h1 span {
+  display: block;
+  font-style: italic;
+  color: #70b9ad;
+  margin-left: 30px;
+}
+
+.cover-doodle {
+  font-family: 'Caveat', cursive;
+  font-size: 27px;
+  color: #bd806c;
+  transform: rotate(-7deg);
+  display: inline-block;
+  margin: 15px 0 0 25px;
+}
+
+.cover-art {
+  position: relative;
+  min-height: 390px;
+}
+
+.cover-photo {
+  position: absolute;
+  width: 65%;
+  top: 10%;
+  left: 17%;
+  padding: 10px 10px 25px;
+  background: white;
+  box-shadow: 0 15px 35px #244b3d35;
+  transform: rotate(5deg);
+  z-index: 2;
+}
+
+.cover-photo img {
+  width: 100%;
+  max-height: 350px;
+  display: block;
+  object-fit: contain;
+}
+
+.cover-photo::before {
+  content: "";
+  position: absolute;
+  width: 85px;
+  height: 22px;
+  top: -11px;
+  left: 35%;
+  background: #f0c8a6c9;
+  transform: rotate(-5deg);
+}
+
+.cover-paper {
+  position: absolute;
+  width: 52%;
+  height: 70%;
+  top: 20%;
+  left: 10%;
+  background: #c4e5d9;
+  transform: rotate(-10deg);
+}
+
+.cover-flower {
+  position: absolute;
+  right: 0;
+  bottom: 5%;
+  font-size: 70px;
+  transform: rotate(15deg);
+  z-index: 3;
+}
+
+.cover-stamp {
+  position: absolute;
+  right: 4%;
+  top: 0;
+  width: 68px;
+  height: 75px;
+  border: 2px dashed #bd806c;
+  background: #f8d6c3;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  transform: rotate(9deg);
+  z-index: 4;
+}
+
+/* FIRST COLLAGE */
+
+.opening-collage {
+  position: relative;
+  min-height: 680px;
+  margin: 0 auto 110px;
+  max-width: 900px;
+}
+
+.opening-note {
+  position: absolute;
+  top: 0;
+  left: 4%;
+  font-family: 'Caveat', cursive;
+  font-size: 34px;
+  color: #bd806c;
+  transform: rotate(-8deg);
+}
+
+.opening-main {
+  position: absolute;
+  width: 43%;
+  left: 28%;
+  top: 80px;
+  z-index: 3;
+  transform: rotate(-3deg);
+}
+
+.opening-main .photo-frame {
+  padding: 13px 13px 35px;
+  background: #fffdf5;
+  box-shadow: 0 18px 35px #334d3d30;
+}
+
+.opening-main img {
+  max-height: 470px;
+}
+
+.orbit {
+  position: absolute;
+  width: 24%;
+  padding: 9px 9px 25px;
+  background: white;
+  box-shadow: 0 12px 25px #334d3d2b;
+}
+
+.orbit img {
+  max-height: 220px;
+}
+
+.orbit.one {
+  top: 65px;
+  left: 3%;
+  transform: rotate(-10deg);
+}
+
+.orbit.two {
+  top: 55px;
+  right: 4%;
+  transform: rotate(8deg);
+}
+
+.orbit.three {
+  bottom: 30px;
+  left: 12%;
+  transform: rotate(7deg);
+}
+
+.orbit.four {
+  bottom: 15px;
+  right: 10%;
+  transform: rotate(-8deg);
+}
+
+.tape {
+  position: absolute;
+  width: 80px;
+  height: 20px;
+  background: #e9bd9bce;
+  top: -10px;
+  left: 34%;
+  transform: rotate(-7deg);
+  z-index: 5;
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 32px;
+  color: #bd806c;
+}
+
+.sparkle.a { top: 35%; left: 1%; }
+.sparkle.b { top: 50%; right: 1%; color: #4e9b8d; }
+.sparkle.c { bottom: 0; left: 48%; color: #d7a64c; }
+
+/* FILM STRIP */
+
+.film-section {
+  position: relative;
+  margin: 0 -3.2%;
+  padding: 42px 3.2% 48px;
+  background: #173d3b;
+  color: #fff8e8;
+  transform: rotate(-1deg);
+  box-shadow: 0 15px 30px #163c3a35;
+}
+
+.film-section::before,
+.film-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 13px,
+    #f8f0df 13px 25px,
+    transparent 25px 38px
+  );
+  opacity: .9;
+}
+
+.film-section::before { top: 9px; }
+.film-section::after { bottom: 9px; }
+
+.film-roll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 12px 5px;
+  scrollbar-width: thin;
+  scrollbar-color: #83bdb0 #173d3b;
+}
+
+.film-cell {
+  flex: 0 0 165px;
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px;
+  background: #f8f0df;
+  border: 3px solid #d7c9a9;
+  transform: rotate(var(--tilt));
+}
+
+.film-cell img {
+  max-height: 175px;
+}
+
+/* LARGE SCRAPBOOK SPREAD */
+
+.spread {
+  margin: 125px 0 110px;
+  padding: 55px 4%;
+  position: relative;
+  background: #f2dfc6;
+  box-shadow: 0 12px 0 #d8c4a7;
+  clip-path: polygon(1% 2%, 99% 0, 100% 98%, 2% 100%, 0 96%);
+}
+
+.spread::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px dashed #b9a486;
+  opacity: .8;
+}
+
+.spread-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(100px, auto);
+  gap: 24px 18px;
+  align-items: center;
+}
+
+.spread-card {
+  position: relative;
+  padding: 9px 9px 24px;
+  background: #fffdf6;
+  box-shadow: 0 8px 17px #5d493027;
+}
+
+.spread-card img {
+  max-height: 260px;
+}
+
+.spread-card:nth-child(6n+1) {
+  grid-column: span 2;
+  transform: rotate(-4deg);
+}
+
+.spread-card:nth-child(6n+2) {
+  transform: rotate(5deg);
+  margin-top: 30px;
+}
+
+.spread-card:nth-child(6n+3) {
+  transform: rotate(-3deg);
+  margin-top: -10px;
+}
+
+.spread-card:nth-child(6n+4) {
+  grid-column: span 2;
+  transform: rotate(3deg);
+}
+
+.spread-card:nth-child(6n+5) {
+  transform: rotate(-6deg);
+  margin-top: 25px;
+}
+
+.spread-card:nth-child(6n) {
+  transform: rotate(4deg);
+}
+
+.paperclip {
+  position: absolute;
+  top: -17px;
+  right: 18px;
+  width: 19px;
+  height: 42px;
+  border: 3px solid #8b9991;
+  border-radius: 12px;
+  z-index: 4;
+}
+
+/* PHOTO POCKET */
+
+.pocket-section {
+  margin: 120px 0;
+  position: relative;
+  padding: 55px 5% 65px;
+  background: #d4e9dc;
+  border: 1px solid #a8cbb9;
+  box-shadow: 10px 12px 0 #9fbead;
+}
+
+.pocket-section::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36%;
+  background: #b6d8c9;
+  clip-path: polygon(0 22%, 50% 0, 100% 22%, 100% 100%, 0 100%);
+  opacity: .8;
+}
+
+.pocket-photos {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
   gap: 18px;
 }
-.thing {
-  background: #fff8fb;
-  border: 1px solid #f1dce5;
-  border-radius: 16px;
-  padding: 23px;
-  min-height: 125px;
+
+.pocket-card {
+  width: 17%;
+  min-width: 115px;
+  padding: 8px 8px 20px;
+  background: #fffdf5;
+  box-shadow: 0 10px 20px #31594b2d;
+  transform: rotate(var(--tilt));
+  transition: transform .25s ease;
 }
-.thing h2 {
-  font-size: 19px;
-  color: #a64e76;
+
+.pocket-card:nth-child(3n) {
+  margin-top: 30px;
 }
-.thing p {
-  color: #705d66;
-  line-height: 1.7;
+
+.pocket-card:nth-child(3n+1) {
+  margin-top: -15px;
+}
+
+.pocket-card:hover {
+  transform: translateY(-9px) rotate(0deg);
+}
+
+.pocket-card img {
+  max-height: 180px;
+}
+
+/* LAST COLLAGE */
+
+.last-spread {
+  position: relative;
+  margin: 110px 0 40px;
+  padding: 55px 4%;
+  background: #e9def4;
+  border: 1px solid #cbbce0;
+  box-shadow: 9px 11px 0 #c7b4dc;
+}
+
+.last-spread::after {
+  content: "✿";
+  position: absolute;
+  right: 4%;
+  top: -37px;
+  font-size: 72px;
+  color: #4e9b8d;
+  transform: rotate(18deg);
+}
+
+.last-grid {
+  columns: 3;
+  column-gap: 22px;
+}
+
+.last-card {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 22px;
+  padding: 9px 9px 23px;
+  background: #fffdf7;
+  box-shadow: 0 8px 18px #493d5a24;
+  break-inside: avoid;
+  transform: rotate(var(--tilt));
+}
+
+.last-card img {
+  max-height: 280px;
+}
+
+/* COMMON PHOTO STYLE */
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photo-frame {
+  position: relative;
+  cursor: zoom-in;
+}
+
+.photo-frame img {
+  object-fit: contain;
+  background: #eee7d8;
+}
+
+.photo-frame.broken {
+  display: none;
+}
+.video-card {
+  position: relative;
+  width: 240px;
+  padding: 10px 10px 25px;
+  background: #fffdf5;
+  box-shadow: 0 12px 25px #334d3d30;
+  transform: rotate(-3deg);
+}
+
+.video-card:nth-child(even) {
+  transform: rotate(4deg);
+}
+
+.video-card video {
+  width: 100%;
+  display: block;
+  background: #173d3b;
+}
+
+.video-card .play-label {
+  font-family: 'Caveat', cursive;
+  font-size: 21px;
+  text-align: center;
+  margin-top: 7px;
+  color: #4e8d80;
+}
+
+.video-section {
+  margin: 90px 0;
+  padding: 35px 5%;
+  background: #f5d9c8;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  box-shadow: 8px 10px 0 #d6b6a3;
+}
+
+@media(max-width:650px) {
+  .video-card {
+    width: min(100%, 260px);
+  }
+
+/* VIEWER */
+
+.viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(9, 26, 25, .94);
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.viewer.show {
+  display: flex;
+}
+
+.viewer img {
+  width: auto;
+  max-width: 94vw;
+  max-height: 88vh;
+  object-fit: contain;
+  box-shadow: 0 10px 45px #0007;
+}
+
+.viewer-close {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  color: white;
+  background: transparent;
+  border: 0;
+  font-size: 38px;
+  cursor: pointer;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .page {
+    width: 92%;
+    padding-top: 75px;
+  }
+
+  .cover {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    padding: 38px 7% 25px;
+    margin-bottom: 75px;
+  }
+
+  .cover h1 {
+    font-size: 83px;
+  }
+
+  .cover-art {
+    min-height: 340px;
+  }
+
+  .cover-photo {
+    width: 65%;
+    left: 17%;
+    top: 5%;
+  }
+
+  .cover-flower {
+    font-size: 55px;
+  }
+
+  .opening-collage {
+    min-height: 600px;
+    margin-bottom: 75px;
+  }
+
+  .opening-note {
+    font-size: 27px;
+    top: -25px;
+  }
+
+  .opening-main {
+    width: 58%;
+    left: 21%;
+    top: 90px;
+  }
+
+  .opening-main img {
+    max-height: 360px;
+  }
+
+  .orbit {
+    width: 29%;
+    padding: 6px 6px 17px;
+  }
+
+  .orbit img {
+    max-height: 140px;
+  }
+
+  .orbit.one { top: 45px; left: 0; }
+  .orbit.two { top: 55px; right: 0; }
+  .orbit.three { bottom: 25px; left: 4%; }
+  .orbit.four { bottom: 15px; right: 3%; }
+
+  .film-section {
+    margin: 0 -4%;
+    padding: 35px 4%;
+  }
+
+  .film-cell {
+    flex-basis: 135px;
+    min-height: 160px;
+  }
+
+  .film-cell img {
+    max-height: 145px;
+  }
+
+  .spread {
+    margin: 90px 0;
+    padding: 35px 4%;
+  }
+
+  .spread-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px 12px;
+  }
+
+  .spread-card:nth-child(6n+1),
+  .spread-card:nth-child(6n+4) {
+    grid-column: span 2;
+  }
+
+  .spread-card img {
+    max-height: 220px;
+  }
+
+  .pocket-section {
+    margin: 85px 0;
+    padding: 35px 4% 50px;
+  }
+
+  .pocket-card {
+    width: 28%;
+    min-width: 0;
+    padding: 6px 6px 15px;
+  }
+
+  .pocket-card img {
+    max-height: 140px;
+  }
+
+  .last-spread {
+    margin: 85px 0 30px;
+    padding: 35px 4%;
+  }
+
+  .last-grid {
+    columns: 2;
+    column-gap: 13px;
+  }
+
+  .last-card {
+    padding: 6px 6px 15px;
+    margin-bottom: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-<a href="index.html">Home</a>
-<a href="gallery.html">Gallery</a>
-<a href="letters.html">Letters</a>
-<a href="memories.html">Memories</a>
-<a href="story.html">Our Story</a>
-<a href="things.html">Things about you</a>
-<a href="surprise.html">Surprise</a>
-</nav>
+<a class="back" href="index.html" aria-label="Back">←</a>
 
-<main class="things-container">
+<main class="page">
 
-<header class="things-heading">
-<p>A few things I've noticed</p>
-<h1>Things about you</h1>
-<p>Some big things. Lots of little things.</p>
-</header>
+  <section class="cover">
+    <div class="cover-text">
+      <div class="cover-kicker">A LITTLE SCRAPBOOK</div>
+      <h1>YOU<span>uu.</span></h1>
+      <div class="cover-doodle">✿ just because it's you ✿</div>
+    </div>
 
-<section class="things-grid">
+    <div class="cover-art">
+      <div class="cover-paper"></div>
+      <div class="cover-photo photo-frame" id="coverPhoto"></div>
+      <div class="cover-stamp">✿</div>
+      <div class="cover-flower">🌷</div>
+    </div>
+  </section>
 
-<div class="thing">
-<h2>Your smile</h2>
-<p><!-- Write your own words here --></p>
-</div>
+  <section class="opening-collage">
+    <div class="opening-note">little pieces of you ✿</div>
+    <div class="sparkle a">✳</div>
+    <div class="sparkle b">✧</div>
+    <div class="sparkle c">✿</div>
+    <div class="opening-main photo-frame" id="openingMain">
+      <div class="tape"></div>
+    </div>
+    <div class="orbit one photo-frame" id="orbit1"></div>
+    <div class="orbit two photo-frame" id="orbit2"></div>
+    <div class="orbit three photo-frame" id="orbit3"></div>
+    <div class="orbit four photo-frame" id="orbit4"></div>
+  </section>
 
-<div class="thing">
-<h2>Your personality</h2>
-<p><!-- Write your own words here --></p>
-</div>
+  <section class="film-section">
+    <div class="film-roll" id="filmRoll"></div>
+  </section>
+<section class="video-section" id="videoSection">
+  <div class="video-card">
+    <video controls playsinline preload="metadata">
+      <source src="Snapchat-555694998.mp4" type="video/mp4">
+    </video>
+    <div class="play-label">a little moment ✿</div>
+  </div>
 
-<div class="thing">
-<h2>The little things</h2>
-<p><!-- Write your own words here --></p>
-</div>
-
-<div class="thing">
-<h2>Things you say</h2>
-<p><!-- Add your favourite expressions or jokes --></p>
-</div>
-
-<div class="thing">
-<h2>Things we do</h2>
-<p><!-- Write your own words here --></p>
-</div>
-
-<div class="thing">
-<h2>And so much more...</h2>
-<p><!-- This one is yours to personalise --></p>
-</div>
-
+  <div class="video-card">
+    <video controls playsinline preload="metadata">
+      <source src="video_20261120_172428.mp4" type="video/mp4">
+    </video>
+    <div class="play-label">one to keep ♡</div>
+  </div>
 </section>
+  <section class="spread">
+    <div class="spread-grid" id="spreadGrid"></div>
+  </section>
+
+  <section class="pocket-section">
+    <div class="pocket-photos" id="pocketPhotos"></div>
+  </section>
+
+  <section class="last-spread">
+    <div class="last-grid" id="lastGrid"></div>
+  </section>
+
 </main>
 
-<footer>
-<a href="index.html">Back to home</a>
-</footer>
+<div class="viewer" id="viewer">
+  <button class="viewer-close" id="viewerClose" aria-label="Close">×</button>
+  <img id="viewerImage" src="" alt="">
+</div>
+
+<script>
+const photos = [
+  "IMG-20240505-WA0011.jpg",
+  "IMG-20241110-WA0013(1).jpg",
+  "IMG-20241110-WA0017(2).jpg",
+  "IMG-20241110-WA0020.jpg",
+  "IMG-20241114-WA0012.jpg",
+  "IMG-20241114-WA0015.jpg",
+  "IMG-20250208-WA0025.jpg",
+  "IMG-20250329-WA0009(2).jpg",
+  "IMG-20241114-WA0011 (1).jpg",
+  "IMG-20241114-WA0017.jpg",
+  "IMG-20251214-WA0022.jpg",
+  "IMG20251214152446.jpg",
+  "IMG_20251006_201150_230.jpg",
+  "20250726_182312.jpg",
+  "IMG20241224225805.jpg",
+  "IMG_20250316_174300_980.jpg",
+  "IMG_20250209_021924_488.jpg",
+  "IMG_20250208_181156_708.jpg",
+  "IMG_20250208_181154_266.jpg",
+  "IMG_20250208_013441_740.jpg",
+  "IMG-20241028-WA0008.jpg",
+  "IMG-20250910-WA0026.jpg",
+  "IMG_20261202_005254_110.jpg",
+  "IMG_20261202_005244_653.jpg",
+  "IMG_20261202_005239_135.jpg",
+  "IMG_20261202_005233_464.jpg",
+  "IMG_20261202_005227_292.jpg",
+  "IMG_20261202_005103_605.jpg",
+  "IMG_20261202_005057_857.jpg",
+  "IMG_20261202_005040_331.jpg",
+  "IMG_20261202_005036_956.jpg",
+  "IMG_20261202_004945_386.jpg",
+  "IMG-20250412-WA0020.jpg",
+  "IMG-20250705-WA0024.jpg",
+  "IMG_20261126_135229 (1).jpg",
+  "IMG-20241030-WA0085.jpg",
+  "IMG_20250208_013437_478.jpg",
+  "IMG_20240909_234851_794.jpg",
+  "IMG_20250209_022005_233.jpg",
+  "993f714c4bfa84011a214e874d959fbb.jpg",
+  "Snapchat-2030129908.jpg",
+  "IMG_20240902_193556_006.jpg"
+];
+
+function makePhoto(file, className = "") {
+  const frame = document.createElement("div");
+  frame.className = "photo-frame " + className;
+
+  const img = document.createElement("img");
+  img.src = encodeURIComponent(file);
+  img.alt = "";
+  img.loading = "lazy";
+
+  img.onerror = () => {
+    frame.classList.add("broken");
+  };
+
+  frame.appendChild(img);
+  return frame;
+}
+
+function putPhoto(containerId, file, className = "") {
+  document.getElementById(containerId).appendChild(
+    makePhoto(file, className)
+  );
+}
+
+/* Cover image */
+putPhoto("coverPhoto", photos[0]);
+
+/* Opening collage: 1 main + 4 floating photos */
+putPhoto("openingMain", photos[1]);
+putPhoto("orbit1", photos[2]);
+putPhoto("orbit2", photos[3]);
+putPhoto("orbit3", photos[4]);
+putPhoto("orbit4", photos[5]);
+
+/* Film strip: 8 photographs */
+const filmRoll = document.getElementById("filmRoll");
+photos.slice(6, 14).forEach((file, i) => {
+  const cell = makePhoto(file, "film-cell");
+  cell.style.setProperty("--tilt", (i % 2 === 0 ? "-1deg" : "1deg"));
+  filmRoll.appendChild(cell);
+});
+
+/* Scrapbook spread: 12 photographs */
+const spreadGrid = document.getElementById("spreadGrid");
+photos.slice(14, 26).forEach((file, i) => {
+  const card = makePhoto(file, "spread-card");
+  if (i % 3 === 0) {
+    const clip = document.createElement("span");
+    clip.className = "paperclip";
+    card.appendChild(clip);
+  }
+  spreadGrid.appendChild(card);
+});
+
+/* Pocket collection: 10 photographs */
+const pocketPhotos = document.getElementById("pocketPhotos");
+photos.slice(26, 36).forEach((file, i) => {
+  const card = makePhoto(file, "pocket-card");
+  const tilt = [-5, 3, -2, 5, -4, 2, -3, 4, -1, 3][i];
+  card.style.setProperty("--tilt", tilt + "deg");
+  pocketPhotos.appendChild(card);
+});
+
+/* Final collage: remaining 7 photographs */
+const lastGrid = document.getElementById("lastGrid");
+photos.slice(36).forEach((file, i) => {
+  const card = makePhoto(file, "last-card");
+  const tilt = [-3, 4, -2, 3, -4, 2, -1][i];
+  card.style.setProperty("--tilt", tilt + "deg");
+  lastGrid.appendChild(card);
+});
+
+/* Full-screen photo viewer */
+const viewer = document.getElementById("viewer");
+const viewerImage = document.getElementById("viewerImage");
+
+document.addEventListener("click", function(event) {
+  const photo = event.target.closest(".photo-frame");
+  if (!photo || photo.classList.contains("broken")) return;
+
+  const img = photo.querySelector("img");
+  if (!img || !img.complete || !img.naturalWidth) return;
+
+  viewerImage.src = img.src;
+  viewer.classList.add("show");
+});
+
+function closeViewer() {
+  viewer.classList.remove("show");
+  viewerImage.src = "";
+}
+
+document.getElementById("viewerClose").addEventListener("click", closeViewer);
+
+viewer.addEventListener("click", function(event) {
+  if (event.target === viewer) closeViewer();
+});
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") closeViewer();
+});
+</script>
 
 </body>
 </html>
