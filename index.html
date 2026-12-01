@@ -248,7 +248,7 @@ button {
 }
 
 .enter-button {
-  display: block;
+  display: none;
   margin: 15px auto 0;
   border: none;
   background: #438f86;
@@ -265,7 +265,10 @@ button {
   background: #33786f;
   transform: translateY(-3px);
 }
-
+.enter-button.show {
+  display: block;
+  animation: appear .8s ease;
+}
 /* CONFETTI */
 
 .confetti {
@@ -467,7 +470,7 @@ button {
       I hope you love exploring it!
     </div>
 
-    <button class="enter-button" onclick="enterSite()">
+    <button class="enter-button" id="enterButton" onclick="enterSite()">
       COME ON IN &nbsp; →
     </button>
 
@@ -532,7 +535,8 @@ button {
 
 <script>
 function openGift() {
-  document.getElementById("giftMessage").classList.toggle("show");
+  document.getElementById("giftMessage").classList.add("show");
+  document.getElementById("enterButton").classList.add("show");
 }
 
 function enterSite() {
