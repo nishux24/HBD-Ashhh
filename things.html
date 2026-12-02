@@ -603,7 +603,7 @@ img {
   .video-card {
     width: min(100%, 260px);
   }
-
+}
 /* VIEWER */
 
 .viewer {
@@ -775,13 +775,153 @@ img {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+  /* SECRET ENTRY SCREEN */
+
+.page {
+  display: none;
+}
+
+.page.you-unlocked {
+  display: block;
+}
+
+.gate {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px 35px;
+  position: relative;
+  z-index: 5;
+}
+
+.gate-card {
+  width: min(100%, 430px);
+  background: #fff9eb;
+  padding: 35px 24px;
+  border: 1px solid #e6d8bc;
+  box-shadow: 8px 10px 0 #b9dcd0,
+              0 15px 40px #567c7030;
+  text-align: center;
+}
+
+.gate-flower {
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+
+.gate-small {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #4f9185;
+  margin-bottom: 12px;
+}
+
+.gate-card h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 43px;
+  color: #164b49;
+  margin: 12px 0;
+}
+
+.gate-intro {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #777;
+  margin-bottom: 28px;
+}
+
+.gate-progress {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #75a99a;
+  margin-bottom: 20px;
+}
+
+.gate-card h2 {
+  font-size: 19px;
+  line-height: 1.5;
+  color: #164b49;
+  margin-bottom: 20px;
+}
+
+.answers {
+  display: grid;
+  gap: 11px;
+}
+
+.answer-button {
+  padding: 14px;
+  background: #e4f1e9;
+  color: #245e55;
+  border: 1px solid #c4dfd2;
+  border-radius: 5px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.answer-button:disabled {
+  opacity: .65;
+}
+
+.feedback {
+  min-height: 38px;
+  margin-top: 20px;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  color: #bd806c;
+}
+
+.next-button {
+  border: none;
+  background: #397d78;
+  color: white;
+  padding: 13px 25px;
+  border-radius: 25px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.next-button[hidden] {
+  display: none;
+}
+
+.gate-bottom {
+  margin-top: 28px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #a99db0;
+}
 </style>
 </head>
 
 <body>
 
 <a class="back" href="index.html" aria-label="Back">←</a>
+<div class="gate" id="youGate">
+  <div class="gate-card">
+    <div class="gate-flower">✿ 👾 ✿</div>
+    <p class="gate-small">CLASSIFIED ASHU FILES</p>
+    <h1>YOUUU! 👀</h1>
+    <p class="gate-intro">
+      Three questions. Let's see how well you know yourself. 💀
+    </p>
 
+    <div class="gate-progress" id="youProgress"></div>
+    <h2 id="youQuestion"></h2>
+    <div class="answers" id="youAnswers"></div>
+    <p class="feedback" id="youFeedback"></p>
+
+    <button id="youNext" class="next-button" hidden>
+      Next question →
+    </button>
+
+    <p class="gate-bottom">NO CHEATING. WE'RE WATCHING.</p>
+  </div>
+</div>
 <main class="page">
 
   <section class="cover">
@@ -825,7 +965,7 @@ img {
   </div>
 
   <div class="video-card">
-    <video controls playsinline preload="metadata">
+    <video autoplay muted loop playsinline preload="auto">
       <source src="video_20261120_172428.mp4" type="video/mp4">
     </video>
     <div class="play-label">one to keep ♡</div>
@@ -849,7 +989,131 @@ img {
   <button class="viewer-close" id="viewerClose" aria-label="Close">×</button>
   <img id="viewerImage" src="" alt="">
 </div>
+/* YOUUU - SECRET QUESTIONS */
 
+const youQuestions = [
+  {
+    question: "Who would talk less?",
+    options: [
+      "Ashu sleeping 😴",
+      "Ashu with mouth stitched 🤐",
+      "Nishanth 😌"
+    ],
+    correct: 2
+  },
+  {
+    question: "Ashu's battery percentage rn?",
+    options: [
+      "100%",
+      "80%",
+      "1% 💀",
+      "60%"
+    ],
+    correct: 2
+  },
+  {
+    question: "Who would win a fight?",
+    options: [
+      "Nishanth (in his dreams) 🤡",
+      "Ashu 👑",
+      "Nobody",
+      "Anybody"
+    ],
+    correct: 1
+  }
+];
+
+let youCurrent = 0;
+let youCorrect = false;
+
+const youQuestion = document.getElementById("youQuestion");
+const youAnswers = document.getElementById("youAnswers");
+const youFeedback = document.getElementById("youFeedback");
+const youProgress = document.getElementById("youProgress");
+const youNext = document.getElementById("youNext");
+
+function showYouQuestion() {
+  const q = youQuestions[youCurrent];
+
+  youQuestion.textContent = q.question;
+  youProgress.textContent =
+    "QUESTION " + (youCurrent + 1) + " / 3";
+
+  youAnswers.innerHTML = "";
+  youFeedback.textContent = "";
+  youNext.hidden = true;
+  youCorrect = false;
+
+  q.options.forEach((option, index) => {
+    const button = document.createElement("button");
+
+    button.className = "answer-button";
+    button.textContent =
+      String.fromCharCode(65 + index) + ") " + option;
+
+    button.onclick = () => checkYouAnswer(index);
+
+    youAnswers.appendChild(button);
+  });
+}
+
+function checkYouAnswer(selected) {
+  if (youCorrect) return;
+
+  const q = youQuestions[youCurrent];
+
+  youAnswers.querySelectorAll("button").forEach(button => {
+    button.disabled = true;
+  });
+
+  if (selected === q.correct) {
+    youCorrect = true;
+
+    youFeedback.textContent =
+      youCurrent === 2
+      ? "THAT'S OUR ASHU! IDENTITY VERIFIED! 🎉"
+      : "Correcttt! You actually know something! 🤣";
+
+    youNext.textContent =
+      youCurrent === 2
+      ? "UNLOCK YOUUU ✿"
+      : "Next question →";
+
+  } else {
+    youFeedback.textContent =
+      "WRONGGG. ASHU, THINK AGAIN. 💀";
+
+    youNext.textContent = "Try again ↻";
+  }
+
+  youNext.hidden = false;
+}
+
+youNext.onclick = () => {
+  if (!youCorrect) {
+    showYouQuestion();
+    return;
+  }
+
+  if (youCurrent < 2) {
+    youCurrent++;
+    showYouQuestion();
+  } else {
+    document.getElementById("youGate").style.display = "none";
+
+    document.querySelector(".page").classList.add("you-unlocked");
+
+    window.scrollTo(0, 0);
+
+    // Start both videos after unlocking
+    document.querySelectorAll(".video-section video").forEach(video => {
+      video.muted = true;
+      video.play().catch(() => {});
+    });
+  }
+};
+
+showYouQuestion();
 <script>
 const photos = [
   "IMG-20240505-WA0011.jpg",
