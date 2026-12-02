@@ -281,7 +281,9 @@ function resetGame() {
   frame = 0;
   pipes = [];
   particles = [];
-
+  rewardAudio.pause();
+  rewardAudio.currentTime = 0;
+  document.getElementById("rewardScreen").classList.add("hidden");
   player = {
     x: 88,
     y: 280,
@@ -298,6 +300,7 @@ function startGame() {
 
   document.getElementById("startScreen").classList.add("hidden");
   document.getElementById("gameOver").classList.add("hidden");
+  document.getElementById("rewardScreen").classList.add("hidden");
 }
 
 function flap() {
@@ -469,24 +472,23 @@ function updateGame() {
     });
   }
 
-  pipes.forEach(pipe => {
+    pipes.forEach(pipe => {
     pipe.x -= 2.3;
 
     const gapTop = pipe.gap.top;
     const gapBottom = gapTop + pipe.gap.height;
 
     // Score
-if (!pipe.passed && pipe.x + pipe.width < player.x) {
-  pipe.passed = true;
-  score++;
+    if (!pipe.passed && pipe.x + pipe.width < player.x) {
+      pipe.passed = true;
+      score++;
 
-  document.getElementById("score").textContent = score;
+      document.getElementById("score").textContent = score;
 
-  if (score === 24) {
-    state = "reward";
-    document.getElementById("rewardScreen").classList.remove("hidden");
-  }
-}
+      if (score === 24) {
+        state = "reward";
+        document.getElementById("rewardScreen").classList.remove("hidden");
+      }
     }
 
     // Collision
@@ -502,8 +504,6 @@ if (!pipe.passed && pipe.x + pipe.width < player.x) {
       endGame();
     }
   });
-
-  pipes = pipes.filter(pipe => pipe.x + pipe.width > -20);
 
   // Screen boundaries
   if (
