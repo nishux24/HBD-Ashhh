@@ -184,6 +184,25 @@ canvas {
   font-size: 21px;
   color: #bd806c;
 }
+  .headphone-rain {
+  position: absolute;
+  top: -40px;
+  font-size: 24px;
+  pointer-events: none;
+  z-index: 5;
+  animation: headphoneFall 3s linear forwards;
+}
+
+@keyframes headphoneFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(650px) rotate(360deg);
+    opacity: 0;
+  }
+}
 </style>
 </head>
 
