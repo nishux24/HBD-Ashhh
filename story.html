@@ -230,7 +230,17 @@ canvas {
         </button>
       </div>
     </div>
-
+    <div class="overlay hidden" id="rewardScreen">
+      <div class="panel">
+        <div class="emoji">🎁</div>
+        <h2>WAITTTT ASHU!!</h2>
+        <p>YOU ACTUALLY REACHED 24?! 😭</p>
+        <p>You unlocked a little something. Just for you. ♡</p>
+        <button class="game-button" id="rewardButton">
+          OPEN YOUR REWARD 💌
+        </button>
+      </div>
+    </div>
   </div>
 
   <div class="instructions">
@@ -247,7 +257,12 @@ canvas {
 <script>
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
+const rewardAudio = new Audio("ashu-reward-voice.mp3");
 
+document.getElementById("rewardButton").onclick = function() {
+  rewardAudio.currentTime = 0;
+  rewardAudio.play();
+};
 const W = 360;
 const H = 600;
 
