@@ -476,11 +476,17 @@ function updateGame() {
     const gapBottom = gapTop + pipe.gap.height;
 
     // Score
-    if (!pipe.passed && pipe.x + pipe.width < player.x) {
-      pipe.passed = true;
-      score++;
+if (!pipe.passed && pipe.x + pipe.width < player.x) {
+  pipe.passed = true;
+  score++;
 
-      document.getElementById("score").textContent = score;
+  document.getElementById("score").textContent = score;
+
+  if (score === 24) {
+    state = "reward";
+    document.getElementById("rewardScreen").classList.remove("hidden");
+  }
+}
     }
 
     // Collision
