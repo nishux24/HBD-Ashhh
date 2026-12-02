@@ -1,112 +1,561 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>How it started | Ashu</title>
-<link rel="stylesheet" href="style.css">
+<title>Flappy Ashu 👾</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
-.story-container {
-  max-width: 750px;
-  margin: 35px auto;
-  padding: 20px;
+* {
+  box-sizing: border-box;
 }
 
-.story-intro {
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 65px 15px 25px;
+  background:
+    radial-gradient(circle at 10% 10%, #d6f0e5, transparent 35%),
+    radial-gradient(circle at 90% 90%, #e8d9f4, transparent 35%),
+    #f8f0df;
+  font-family: 'DM Sans', sans-serif;
+  color: #173d3b;
+}
+
+.back {
+  position: fixed;
+  top: 17px;
+  left: 17px;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff9eb;
+  color: #164b49;
+  text-decoration: none;
+  font-size: 23px;
+  box-shadow: 0 5px 15px #244c4020;
+  z-index: 10;
+}
+
+.arcade {
+  width: min(100%, 410px);
   text-align: center;
-  margin: 45px 0;
 }
 
-.story-intro h1 {
-  color: #a64e76;
-  font-size: 36px;
+.kicker {
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 800;
+  color: #57988b;
 }
 
-.story-card {
-  background: #fffafc;
-  border: 1px solid #f0dce5;
-  border-radius: 18px;
-  padding: 25px;
-  margin: 25px 0;
-  line-height: 1.9;
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 12vw, 65px);
+  line-height: 1;
+  margin: 12px 0 5px;
+  color: #164b49;
 }
 
-.story-card h2 {
-  color: #a64e76;
+h1 span {
+  color: #70b9ad;
+  font-style: italic;
+}
+
+.subtitle {
+  font-family: 'Caveat', cursive;
+  font-size: 24px;
+  color: #bd806c;
+  margin: 8px 0 20px;
+}
+
+.game-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 7px solid #fff9eb;
+  border-radius: 15px;
+  box-shadow: 8px 10px 0 #b9d9c9,
+              0 18px 40px #31594b25;
+  background: #bde8dc;
+}
+
+canvas {
+  width: 100%;
+  display: block;
+  aspect-ratio: 360 / 600;
+  touch-action: none;
+}
+
+.score {
+  position: absolute;
+  top: 17px;
+  left: 0;
+  right: 0;
+  color: white;
+  font-size: 35px;
+  font-weight: 800;
+  text-shadow: 2px 3px 4px #164b4966;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #164b493b;
+  z-index: 3;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.panel {
+  width: 100%;
+  padding: 25px 18px;
+  background: #fff9eb;
+  border: 1px solid #e6d8bc;
+  box-shadow: 6px 7px 0 #a9cfc0;
+  border-radius: 5px;
+}
+
+.panel .emoji {
+  font-size: 43px;
+}
+
+.panel h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  margin: 10px 0;
+  color: #164b49;
+}
+
+.panel p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #65736b;
+}
+
+.game-button {
+  border: 0;
+  padding: 14px 25px;
+  border-radius: 30px;
+  background: #397d78;
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.game-button:active {
+  transform: scale(.96);
+}
+
+.instructions {
+  margin: 19px 0 0;
+  font-size: 12px;
+  color: #6f8277;
+  line-height: 1.8;
+}
+
+.instructions strong {
+  color: #397d78;
+}
+
+.footer {
+  margin-top: 22px;
+  font-family: 'Caveat', cursive;
   font-size: 21px;
-}
-
-.story-card p {
-  color: #66545d;
-}
-
-.story-space {
-  min-height: 100px;
-}
-
-@media (max-width: 600px) {
-  .story-intro h1 {
-    font-size: 29px;
-  }
+  color: #bd806c;
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-<a href="index.html">Home</a>
-<a href="gallery.html">Gallery</a>
-<a href="letters.html">Letters</a>
-<a href="memories.html">Memories</a>
-<a href="story.html">Our Story</a>
-<a href="things.html">Things I Love</a>
-<a href="surprise.html">Surprise</a>
-</nav>
+<a class="back" href="index.html">←</a>
 
-<main class="story-container">
+<div class="arcade">
 
-<section class="story-intro">
-<p>It all began somewhere...</p>
-<h1>How it started</h1>
-<p>A little space for our story.</p>
-</section>
+  <div class="kicker">THE ASHU ARCADE · GAME 01</div>
 
-<section class="story-card">
-<h2>Where we first met</h2>
-<p class="story-space">
-<!-- Write your story here -->
-</p>
-</section>
+  <h1>FLAPPY <span>ASHU</span></h1>
 
-<section class="story-card">
-<h2>When we started talking</h2>
-<p class="story-space">
-<!-- Write your story here -->
-</p>
-</section>
+  <div class="subtitle">let's see how long you survive 💀</div>
 
-<section class="story-card">
-<h2>Somewhere along the way</h2>
-<p class="story-space">
-<!-- Write your story here -->
-</p>
-</section>
+  <div class="game-wrap">
 
-<section class="story-card">
-<h2>Where we are now</h2>
-<p class="story-space">
-<!-- Write your story here -->
-</p>
-</section>
+    <canvas id="game" width="360" height="600"></canvas>
 
-</main>
+    <div class="score" id="score">0</div>
 
-<footer>
-<a href="index.html">Back to home</a>
-</footer>
+    <div class="overlay" id="startScreen">
+      <div class="panel">
+        <div class="emoji">👾</div>
+        <h2>Ready, Ashu?</h2>
+        <p>
+          Your mission: fly through the gaps.
+          Don't hit anything. Try not to embarrass yourself.
+        </p>
+        <button class="game-button" id="startButton">
+          START GAME →
+        </button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="gameOver">
+      <div class="panel">
+        <div class="emoji">💀</div>
+        <h2>GAME OVER!</h2>
+        <p id="resultText">That was something.</p>
+        <p>Your score: <strong id="finalScore">0</strong></p>
+        <button class="game-button" id="restartButton">
+          TRY AGAIN ↻
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="instructions">
+    <strong>TAP ANYWHERE</strong> to fly upwards ✿<br>
+    Pass through the gaps to earn points.
+  </div>
+
+  <div class="footer">
+    made with questionable intentions for Ashu ♡
+  </div>
+
+</div>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const W = 360;
+const H = 600;
+
+const photo = new Image();
+photo.src = "1000064167.jpg";
+
+let state = "start";
+let score = 0;
+let frame = 0;
+let player;
+let pipes = [];
+let particles = [];
+
+function resetGame() {
+  score = 0;
+  frame = 0;
+  pipes = [];
+  particles = [];
+
+  player = {
+    x: 88,
+    y: 280,
+    velocity: 0,
+    radius: 27
+  };
+
+  document.getElementById("score").textContent = "0";
+}
+
+function startGame() {
+  resetGame();
+  state = "playing";
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("gameOver").classList.add("hidden");
+}
+
+function flap() {
+  if (state !== "playing") return;
+
+  player.velocity = -6.3;
+
+  for (let i = 0; i < 4; i++) {
+    particles.push({
+      x: player.x - 18,
+      y: player.y + 5,
+      life: 20,
+      size: 3 + Math.random() * 4
+    });
+  }
+}
+
+function handleTap(event) {
+  event.preventDefault();
+
+  if (state === "playing") {
+    flap();
+  }
+}
+
+canvas.addEventListener("pointerdown", handleTap);
+
+document.getElementById("startButton").onclick = startGame;
+document.getElementById("restartButton").onclick = startGame;
+
+function drawBackground() {
+  const sky = ctx.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, "#9bded1");
+  sky.addColorStop(1, "#e2f0d9");
+
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H);
+
+  // Floating clouds
+  ctx.fillStyle = "#ffffff99";
+
+  for (let i = 0; i < 5; i++) {
+    let x = ((i * 105 - frame * 0.35) % 470 + 470) % 470 - 55;
+    let y = 80 + (i % 3) * 115;
+
+    ctx.beginPath();
+    ctx.arc(x, y, 18, 0, Math.PI * 2);
+    ctx.arc(x + 20, y - 8, 23, 0, Math.PI * 2);
+    ctx.arc(x + 43, y, 17, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Ground
+  ctx.fillStyle = "#77b99c";
+  ctx.fillRect(0, H - 28, W, 28);
+
+  ctx.fillStyle = "#a4d4ad";
+  ctx.fillRect(0, H - 28, W, 6);
+}
+
+function drawPipes() {
+  pipes.forEach(pipe => {
+    const gap = pipe.gap;
+
+    ctx.fillStyle = "#258f83";
+    ctx.strokeStyle = "#176b65";
+    ctx.lineWidth = 3;
+
+    // Top obstacle
+    ctx.fillRect(pipe.x, 0, pipe.width, gap.top);
+    ctx.strokeRect(pipe.x, 0, pipe.width, gap.top);
+
+    ctx.fillRect(pipe.x - 5, gap.top - 18, pipe.width + 10, 18);
+    ctx.strokeRect(pipe.x - 5, gap.top - 18, pipe.width + 10, 18);
+
+    // Bottom obstacle
+    const bottomY = gap.top + gap.height;
+
+    ctx.fillRect(
+      pipe.x,
+      bottomY,
+      pipe.width,
+      H - bottomY
+    );
+
+    ctx.strokeRect(
+      pipe.x,
+      bottomY,
+      pipe.width,
+      H - bottomY
+    );
+
+    ctx.fillRect(pipe.x - 5, bottomY, pipe.width + 10, 18);
+    ctx.strokeRect(pipe.x - 5, bottomY, pipe.width + 10, 18);
+
+    // Little flowers on obstacles
+    ctx.fillStyle = "#f5d779";
+    ctx.font = "18px serif";
+    ctx.fillText("✿", pipe.x + 17, gap.top - 27);
+    ctx.fillText("✿", pipe.x + 17, bottomY + 38);
+  });
+}
+
+function drawPlayer() {
+  const x = player.x;
+  const y = player.y;
+  const r = player.radius;
+
+  ctx.save();
+
+  ctx.translate(x, y);
+  ctx.rotate(Math.min(Math.PI / 5, Math.max(-Math.PI / 7, player.velocity * 0.045)));
+
+  // Photo circle
+  ctx.beginPath();
+  ctx.arc(0, 0, r + 4, 0, Math.PI * 2);
+  ctx.fillStyle = "#fff9eb";
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.clip();
+
+  if (photo.complete && photo.naturalWidth > 0) {
+    const size = Math.max(
+      r * 2 / photo.naturalWidth,
+      r * 2 / photo.naturalHeight
+    );
+
+    const width = photo.naturalWidth * size;
+    const height = photo.naturalHeight * size;
+
+    ctx.drawImage(photo, -width / 2, -height / 2, width, height);
+  } else {
+    ctx.fillStyle = "#f5b99e";
+    ctx.fillRect(-r, -r, r * 2, r * 2);
+    ctx.font = "35px serif";
+    ctx.fillText("👧", -19, 12);
+  }
+
+  ctx.restore();
+
+  // Tiny decorative sparkle
+  ctx.font = "17px serif";
+  ctx.fillStyle = "#fff9eb";
+  ctx.fillText("✦", x + 23, y - 22);
+}
+
+function updateGame() {
+  if (state !== "playing") return;
+
+  frame++;
+
+  player.velocity += 0.36;
+  player.y += player.velocity;
+
+  // Create obstacles
+  if (frame % 105 === 0) {
+    const top = 80 + Math.random() * 190;
+
+    pipes.push({
+      x: W + 10,
+      width: 62,
+      gap: {
+        top: top,
+        height: 175
+      },
+      passed: false
+    });
+  }
+
+  pipes.forEach(pipe => {
+    pipe.x -= 2.3;
+
+    const gapTop = pipe.gap.top;
+    const gapBottom = gapTop + pipe.gap.height;
+
+    // Score
+    if (!pipe.passed && pipe.x + pipe.width < player.x) {
+      pipe.passed = true;
+      score++;
+
+      document.getElementById("score").textContent = score;
+    }
+
+    // Collision
+    const overlapsX =
+      player.x + player.radius - 5 > pipe.x &&
+      player.x - player.radius + 5 < pipe.x + pipe.width;
+
+    const hitsPipe =
+      player.y - player.radius + 5 < gapTop ||
+      player.y + player.radius - 5 > gapBottom;
+
+    if (overlapsX && hitsPipe) {
+      endGame();
+    }
+  });
+
+  pipes = pipes.filter(pipe => pipe.x + pipe.width > -20);
+
+  // Screen boundaries
+  if (
+    player.y + player.radius > H - 28 ||
+    player.y - player.radius < 0
+  ) {
+    endGame();
+  }
+
+  particles.forEach(p => {
+    p.x -= 1.5;
+    p.life--;
+  });
+
+  particles = particles.filter(p => p.life > 0);
+}
+
+function drawParticles() {
+  particles.forEach(p => {
+    ctx.globalAlpha = p.life / 20;
+    ctx.fillStyle = "#fff9eb";
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.globalAlpha = 1;
+}
+
+function endGame() {
+  if (state !== "playing") return;
+
+  state = "over";
+
+  document.getElementById("finalScore").textContent = score;
+
+  let message;
+
+  if (score === 0) {
+    message = "NOT EVEN ONE? ASHU PLEASE. 😭";
+  } else if (score < 5) {
+    message = "The confidence was there. The skills weren't. 💀";
+  } else if (score < 10) {
+    message = "Okayyy, not bad! We see you. 😂";
+  } else if (score < 20) {
+    message = "PRO GAMER ASHU?! WHO ARE YOU? 👑";
+  } else {
+    message = "SOMEONE TAKE HER PHONE. TOO GOOD. 🏆";
+  }
+
+  document.getElementById("resultText").textContent = message;
+
+  document.getElementById("gameOver").classList.remove("hidden");
+}
+
+function drawGame() {
+  drawBackground();
+  drawPipes();
+  drawParticles();
+
+  if (player) drawPlayer();
+}
+
+function loop() {
+  updateGame();
+  drawGame();
+  requestAnimationFrame(loop);
+}
+
+resetGame();
+loop();
+</script>
 
 </body>
 </html>
