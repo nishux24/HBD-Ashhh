@@ -474,8 +474,9 @@ function updateGame() {
 
   frame++;
 
-  player.velocity += 0.36;
-  player.y += player.velocity;
+  player.velocity += 0.22;
+player.velocity = Math.min(player.velocity, 5);
+player.y += player.velocity;
 
   // Create obstacles
   if (frame % 105 === 0) {
