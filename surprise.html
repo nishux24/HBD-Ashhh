@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(145deg, #e1f5f2, #f8edfa, #e5f1ff);
+  font-family: Georgia, serif;
+  color: #385b59;
+  text-align: center;
+  padding: 45px 18px;
+}
+
+h1 {
+  font-size: 38px;
+  font-weight: normal;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #779b98;
+  margin-bottom: 42px;
+}
+
+.container {
+  max-width: 430px;
+  margin: auto;
+}
+
+.envelope {
+  background: rgba(255,255,255,0.75);
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 22px;
+  padding: 28px 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 35px rgba(80,120,120,0.10);
+}
+
+.emoji {
+  font-size: 55px;
+  margin-bottom: 12px;
+}
+
+button {
+  background: #83bcb4;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 35px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.video-box {
+  display: none;
+  margin-top: 22px;
+}
+
+video {
+  width: 100%;
+  border-radius: 15px;
+  background: #000;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>A little surprise ♡</h1>
+<div class="subtitle">JUST FOR YOU</div>
+
+<div class="container">
+
+  <div class="envelope">
+    <div class="emoji">💌</div>
+    <button onclick="openVideo(1)">OPEN</button>
+
+    <div class="video-box" id="video1">
+      <video id="player1" controls playsinline preload="metadata">
+        <source src="VN20261203_222129.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <div class="envelope">
+    <div class="emoji">✉️</div>
+    <button onclick="openVideo(2)">OPEN</button>
+
+    <div class="video-box" id="video2">
+      <video id="player2" controls playsinline preload="metadata">
+        <source src="VN20261203_223449.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function openVideo(number) {
+  const box = document.getElementById("video" + number);
+  const player = document.getElementById("player" + number);
+
+  box.style.display = "block";
+
+  player.play().catch(() => {
+    player.controls = true;
+  });
+}
+</script>
+
+</body>
+</html>
