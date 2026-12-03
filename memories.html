@@ -4,106 +4,270 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Remember when...? | Ashu</title>
-<link rel="stylesheet" href="style.css">
+<title>Ashu's Treasure Hunt 🗺️</title>
+
 <style>
-.memory {
-  margin: 25px 0;
-  padding: 22px;
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #fff8e9;
+  font-family: 'Trebuchet MS', sans-serif;
+  color: #493b32;
+  text-align: center;
+}
+
+.container {
+  max-width: 480px;
+  margin: auto;
+}
+
+h1 { color: #a66a32; }
+
+.card {
   background: white;
+  padding: 25px 20px;
   border-radius: 18px;
-  border: 1px solid #f3dce5;
+  margin-top: 25px;
+  box-shadow: 0 4px 12px #d9c8ad55;
 }
-.memory h2 {
-  color: #a64e76;
-}
-.memory .date {
-  font-size: 13px;
-  color: #b17a91;
-}
-.memory img {
-  width: 100%;
+
+button {
+  background: #b77b43;
+  color: white;
+  border: none;
   border-radius: 12px;
-  margin: 12px 0;
+  padding: 13px 20px;
+  font-size: 15px;
+  margin: 8px 4px;
+  cursor: pointer;
 }
-.memory p {
-  line-height: 1.8;
+
+.option {
+  display: block;
+  width: 100%;
+  background: #f5eadb;
+  color: #493b32;
+  margin: 10px 0;
 }
-.memory:nth-child(even) {
-  background: #fff7fa;
+
+.hidden { display: none; }
+
+.small {
+  font-size: 13px;
+  color: #998878;
+}
+
+#feedback {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #a66a32;
+}
+
+.stat {
+  background: #fff3df;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  text-align: left;
+  line-height: 1.6;
 }
 </style>
 </head>
 
 <body>
 
-<nav>
-<a href="index.html">Home</a>
-<a href="gallery.html">Gallery</a>
-<a href="letters.html">Letters</a>
-<a href="memories.html">Memories</a>
-<a href="story.html">Our Story</a>
-<a href="things.html">Things I Love</a>
-<a href="surprise.html">Surprise</a>
-</nav>
+<div class="container">
 
-<header class="hero" style="min-height:40vh">
-<p class="subtitle">Some things are impossible to forget</p>
-<h1>Remember when...?</h1>
-<p>Our moments, in no particular order.</p>
-</header>
-
-<main class="container">
-
-<div class="memory">
-<p class="date">[Date, if you remember]</p>
-<h2>[Give this memory your own title]</h2>
-
-<!-- Add a photograph here later -->
-
-<p>
-[Write what happened. What do you remember about that day?
-What made it special? Include funny details that only the
-two of you would understand.]
-</p>
+<!-- INTRO -->
+<div id="intro" class="card">
+  <h1>🗺️ Ashu's Treasure Hunt</h1>
+  <p>Okay Ashu, let's see how well you know yourself 😂</p>
+  <p class="small">A few questions stand between you and your treasure...</p>
+  <button onclick="startGame()">START HUNT 🔍</button>
 </div>
 
-<div class="memory">
-<p class="date">[Another date]</p>
-<h2>[Another memory]</h2>
-
-<!-- Add another photograph here later -->
-
-<p>
-[Write your second memory here. It doesn't have to be
-something grand. Even an ordinary day can become
-a favourite memory.]
-</p>
+<!-- QUESTIONS -->
+<div id="game" class="card hidden">
+  <p class="small" id="level"></p>
+  <h2 id="question"></h2>
+  <div id="options"></div>
+  <p id="feedback"></p>
+  <p class="small" id="progress"></p>
 </div>
 
-<div class="memory">
-<p class="date">[Date]</p>
-<h2>[A moment that still makes you smile]</h2>
+<!-- TREASURE REVEAL -->
+<div id="treasure" class="card hidden">
+  <h1>🏆 TREASURE FOUND!</h1>
+  <p>Finallyyyyy! You found it 😂</p>
 
-<p>
-[Add your story here.]
-</p>
+  <h2>YOUR TREASURE IS...</h2>
+
+  <h1 style="font-size:38px;">ASHU. 😭</h1>
+
+  <p>YES. YOU. YOURSELF.</p>
+  <p class="small">All that searching just to find the person who was searching. 🤣</p>
+
+  <button onclick="openWrapped()">NEXT ➜</button>
 </div>
 
-<div class="memory">
-<p class="date">[Date]</p>
-<h2>[One more memory]</h2>
+<!-- ASHU WRAPPED -->
+<div id="wrapped" class="card hidden">
+  <h1>✨ ASHU WRAPPED ✨</h1>
+  <p class="small">The completely unofficial report.</p>
 
-<p>
-[This space is yours. Write as much or as little as you want.]
-</p>
+  <div class="stat">
+    🗣️ <b>Most famous dialogue:</b><br>
+    Ayyyoooo
+  </div>
+
+  <div class="stat">
+    😂 <b>Signature expression:</b><br>
+    😋
+  </div>
+
+  <div class="stat">
+    💥 <b>Warning phrase:</b><br>
+    Alladistha
+  </div>
+
+  <div class="stat">
+    🎭 <b>Personality:</b><br>
+    100% chaos. No explanation needed.
+  </div>
+
+  <div class="stat">
+    💃 <b>Special talent:</b><br>
+    Dancing and making people laugh.
+  </div>
+
+  <div class="stat">
+    🏅 <b>Lifetime achievement:</b><br>
+    Being Ashu. That's it.
+  </div>
+
+  <h2>THE END 😂</h2>
+  <p>Treasure successfully identified.</p>
 </div>
 
-</main>
+</div>
 
-<footer>
-<a href="index.html">Back to home</a>
-</footer>
+<script>
+
+const questions = [
+
+{
+level: "LEVEL 1 – EASY ENTRY",
+question: "What is Ashu's most famous dialogue?",
+options: ["Ayyyoooo", "Hello", "Good morning", "Bye bye"],
+answer: 0
+},
+
+{
+level: "LEVEL 1 – EASY ENTRY",
+question: "What does Ashu do when she gets annoyed?",
+options: ["Gives a lecture", "Says Alladistha", "Disappears", "All of the above 😂"],
+answer: 3
+},
+
+{
+level: "LEVEL 2 – INVESTIGATION",
+question: "Which emoji describes Ashu perfectly?",
+options: ["😋", "😭", "😎", "😈"],
+answer: 0
+},
+
+{
+level: "LEVEL 2 – INVESTIGATION",
+question: "What is Ashu's biggest talent?",
+options: ["Dancing", "Making people laugh", "Studying", "All three"],
+answer: 3
+},
+
+{
+level: "LEVEL 2 – INVESTIGATION",
+question: "What happens whenever Nishu and Ashu have a perfect moment?",
+options: ["Everything goes smoothly", "Nishu ruins it somehow 😂", "They become serious", "Nothing happens"],
+answer: 1
+},
+
+{
+level: "LEVEL 3 – FINAL CLUES",
+question: "What is Ashu's favourite flower?",
+options: ["Rose", "Tulip", "Sunflower", "Lotus"],
+answer: 1
+},
+
+{
+level: "LEVEL 3 – FINAL CLUES",
+question: "Who is the main character of this website?",
+options: ["Nishu", "The internet", "ASHU obviously 😂", "Nobody"],
+answer: 2
+}
+
+];
+
+let current = 0;
+
+function startGame() {
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  showQuestion();
+}
+
+function showQuestion() {
+  let q = questions[current];
+
+  document.getElementById("level").innerText = q.level;
+  document.getElementById("question").innerText = q.question;
+  document.getElementById("feedback").innerText = "";
+  document.getElementById("progress").innerText =
+    "Question " + (current + 1) + " of " + questions.length;
+
+  let options = document.getElementById("options");
+  options.innerHTML = "";
+
+  q.options.forEach((option, index) => {
+    let btn = document.createElement("button");
+    btn.innerText = option;
+    btn.className = "option";
+    btn.onclick = () => checkAnswer(index);
+    options.appendChild(btn);
+  });
+}
+
+function checkAnswer(index) {
+  let q = questions[current];
+
+  if (index === q.answer) {
+    current++;
+
+    if (current === questions.length) {
+      document.getElementById("game").classList.add("hidden");
+      document.getElementById("treasure").classList.remove("hidden");
+    } else {
+      document.getElementById("feedback").innerText =
+        "Correcttt! Next clue unlocked 🔓";
+
+      document.querySelectorAll(".option").forEach(btn => {
+        btn.disabled = true;
+      });
+
+      setTimeout(showQuestion, 900);
+    }
+  } else {
+    document.getElementById("feedback").innerText =
+      "Wrong answer 😂 Try again!";
+  }
+}
+
+function openWrapped() {
+  document.getElementById("treasure").classList.add("hidden");
+  document.getElementById("wrapped").classList.remove("hidden");
+}
+
+</script>
 
 </body>
 </html>
